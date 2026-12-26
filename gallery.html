@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="My personal photo and video gallery">
+
+  <title>My Photos & Videos | MySite</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    /* ==========================
+       GLOBAL CSS
+    ========================== */
+
+    :root {
+      --bg: #100b20;
+      --panel: #19112d;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --text: #ffffff;
+      --muted: #c9bddb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+
+      font-family: "Poppins", Arial, sans-serif;
+
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 15% 10%,
+          #51217a 0,
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          #4b174f 0,
+          transparent 28%
+        ),
+        var(--bg);
+
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffd34e;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+
+
+    /* ==========================
+       NAVIGATION
+    ========================== */
+
+    .site-header {
+      position:sticky;
+            top:0;
+            z-index:100;
+            background:rgba(8,6,22,.95);
+            border-bottom:1px solid #38204f;
+            backdrop-filter:blur(14px);
+    }
+
+    .navbar {
+      min-height:68px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+    }
+
+    .brand {
+      font-size:22px;
+            font-weight:800;
+            white-space:nowrap;
+    
+    }
+
+    .brand span {
+      color:#ffd34e;
+            font-size:35px;
+    }
+
+    .nav-area {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display:flex;
+            align-items:center;
+            gap:28px;
+    }
+
+    .nav-links a {
+      font-size:13px;
+            font-weight:600;
+            transition:.2s;
+    }
+
+    .nav-links a:hover {
+      color:#d78aff;
+    }
+    
+
+    .hire-btn {
+      display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            border:0;
+            border-radius:30px;
+            padding:11px 21px;
+            color:white;
+            font-weight:700;
+            font-size:13px;
+            background:linear-gradient(100deg,#7b22e8,#c02dff);
+            box-shadow:0 0 22px #a538ff47;
+            cursor:pointer;
+            transition:.25s;
+    }
+    
+    .hire-btn:hover,.primary-btn:hover{
+        transform:translateY(-2px);
+            box-shadow:0 0 28px #a538ff80;
+    }
+
+    .menu-toggle {
+       display:none;
+            background:none;
+            border:0;
+            color:white;
+            font-size:26px;
+            cursor:pointer;
+    }
+
+
+    /* ==========================
+       PAGE HEADING
+    ========================== */
+
+    .page-heading {
+      width: min(1180px, 92%);
+
+      margin: 65px auto 40px;
+
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: #d8a4ff;
+
+      font-size: 0.78rem;
+      font-weight: 700;
+
+      letter-spacing: 0.18em;
+
+      text-transform: uppercase;
+    }
+
+    .page-heading h1 {
+      margin-top: 10px;
+
+      font-size: clamp(
+        2rem,
+        5vw,
+        3.4rem
+      );
+
+      line-height: 1.2;
+    }
+
+    .page-heading p {
+      max-width: 620px;
+
+      margin: 15px auto 0;
+
+      color: var(--muted);
+
+      font-size: 0.98rem;
+    }
+
+
+    /* ==========================
+       SECTION TITLE
+    ========================== */
+
+    .section-title {
+      margin-bottom: 25px;
+
+      font-size: 1.8rem;
+
+      font-weight: 700;
+    }
+
+    .section-title span {
+      color: var(--purple);
+    }
+
+
+    /* ==========================
+       PHOTO GALLERY
+    ========================== */
+
+    .gallery-section {
+      margin-bottom: 70px;
+    }
+
+    .photo-gallery {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+
+      display: block;
+
+      width: 100%;
+
+      padding: 0;
+
+      overflow: hidden;
+
+      border:
+        1px solid rgba(255,255,255,0.12);
+
+      border-radius: 15px;
+
+      background: var(--panel);
+
+      aspect-ratio: 4 / 3;
+
+      cursor: zoom-in;
+
+      box-shadow:
+        0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+
+    /* ==========================
+       VIDEO GALLERY
+    ========================== */
+
+    .video-gallery {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 20px;
+    }
+
+    .video-item {
+      position: relative;
+
+      overflow: hidden;
+
+      border-radius: 15px;
+
+      background: var(--panel);
+
+      border:
+        1px solid rgba(255,255,255,0.12);
+
+      aspect-ratio: 16 / 9;
+
+      box-shadow:
+        0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .video-item video {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+    }
+
+
+    /* ==========================
+       IMAGE LIGHTBOX
+    ========================== */
+
+    .lightbox {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 100;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 65px 55px;
+
+      background: rgba(0,0,0,0.94);
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox img {
+      display: block;
+
+      max-width: 100%;
+      max-height: 85vh;
+
+      object-fit: contain;
+
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+
+      top: 15px;
+      right: 20px;
+
+      width: 45px;
+      height: 45px;
+
+      color: white;
+
+      background: rgba(255,255,255,0.15);
+
+      border:
+        1px solid rgba(255,255,255,0.25);
+
+      border-radius: 50%;
+
+      font-size: 28px;
+
+      cursor: pointer;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+      position: absolute;
+
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      width: 45px;
+      height: 50px;
+
+      color: white;
+
+      background: rgba(255,255,255,0.15);
+
+      border: none;
+
+      border-radius: 8px;
+
+      font-size: 30px;
+
+      cursor: pointer;
+    }
+
+    .lightbox-prev {
+      left: 10px;
+    }
+
+    .lightbox-next {
+      right: 10px;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover,
+    .lightbox-close:hover {
+      background: var(--purple);
+    }
+
+
+    /* ==========================
+       FOOTER
+    ========================== */
+
+    .site-footer {
+      padding: 25px 4%;
+
+      color: var(--muted);
+
+      text-align: center;
+
+      border-top:
+        1px solid rgba(255,255,255,0.1);
+
+      font-size: 0.85rem;
+    }
+
+
+    /* ==========================
+       TABLET RESPONSIVE
+    ========================== */
+
+    @media (max-width: 800px) {
+
+      .navbar {
+        min-height: 66px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        margin-left: auto;
+      }
+
+      .nav-area {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 16px;
+
+        padding: 20px 4%;
+
+        background: #0c0719;
+
+        border-bottom:
+          1px solid rgba(255,255,255,0.12);
+      }
+
+      .nav-area.is-open {
+        display: flex;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+      }
+
+      .nav-links a {
+        padding: 11px 4px;
+      }
+
+      .hire-btn {
+        align-self: flex-start;
+      }
+
+      .photo-gallery,
+      .video-gallery {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+      }
+
+    }
+
+
+    /* ==========================
+       MOBILE RESPONSIVE
+    ========================== */
+
+    @media (max-width: 480px) {
+
+      .page-heading {
+        margin-top: 40px;
+      }
+
+      .page-heading p {
+        font-size: 0.88rem;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+      }
+
+      .photo-gallery,
+      .video-gallery {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+      }
+
+      .gallery-item,
+      .video-item {
+        border-radius: 10px;
+      }
+
+      .lightbox {
+        padding: 60px 42px;
+      }
+
+      .lightbox-prev,
+      .lightbox-next {
+        width: 35px;
+        height: 45px;
+
+        font-size: 24px;
+      }
+
+    }
+
+
+    /* ==========================
+       REDUCED MOTION
+    ========================== */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+    }
+    
+
+  </style>
+
+</head>
+
+
+<body>
+
+  <!-- ==========================
+       HEADER
+  ========================== -->
+
+  <header class="site-header">
+
+    <div class="container navbar">
+
+      <a class="brand" href="index.html">
+        <span>👑</span> MySite
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navArea">
+        ☰
+      </button>
+
+      <div class="nav-area" id="navArea">
+
+        <nav
+          class="nav-links"
+          aria-label="Main navigation">
+
+          <a href="./index.html#home">Home</a>
+
+          <a href="./about.html">About</a>
+
+          <a href="./index.html#services">Services</a>
+
+          <a href="./gallery.html">Gallery</a>
+
+          <a href="./Contact.html">Contact</a>
+
+        </nav>
+
+        <a
+          class="hire-btn"
+          href="tel:+919365167615">
+          Hire Me
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==========================
+       MAIN CONTENT
+  ========================== -->
+
+  <main>
+
+    <section class="page-heading">
+
+      <p class="eyebrow">
+        My Gallery
+      </p>
+
+      <h1>
+        My Photos &amp; Videos
+      </h1>
+
+      <p>
+        A collection of my favourite moments.
+        Select any photo &amp; video to view it larger.
+      </p>
+
+    </section>
+
+
+    <!-- ==========================
+         PHOTO SECTION
+    ========================== -->
+
+    <section
+      class="container gallery-section"
+      aria-labelledby="photosTitle">
+
+      <h2
+        class="section-title"
+        id="photosTitle">
+        📸 My <span>Photos</span>
+      </h2>
+
+      <div class="photo-gallery">
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image1.jpg"
+          aria-label="View photo 1">
+
+          <img
+            src="./images/image1.jpg"
+            alt="Gallery photo 1"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image2.jpg"
+          aria-label="View photo 2">
+
+          <img
+            src="./images/image2.jpg"
+            alt="Gallery photo 2"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image3.jpg"
+          aria-label="View photo 3">
+
+          <img
+            src="./images/image3.jpg"
+            alt="Gallery photo 3"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image4.jpg"
+          aria-label="View photo 4">
+
+          <img
+            src="./images/image4.jpg"
+            alt="Gallery photo 4"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image5.jpg"
+          aria-label="View photo 5">
+
+          <img
+            src="./images/image5.jpg"
+            alt="Gallery photo 5"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image6.jpg"
+          aria-label="View photo 6">
+
+          <img
+            src="./images/image6.jpg"
+            alt="Gallery photo 6"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image7.jpg"
+          aria-label="View photo 7">
+
+          <img
+            src="./images/image7.jpg"
+            alt="Gallery photo 7"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image8.jpg"
+          aria-label="View photo 8">
+
+          <img
+            src="./images/image8.jpg"
+            alt="Gallery photo 8"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image9.jpg"
+          aria-label="View photo 9">
+
+          <img
+            src="./images/image9.jpg"
+            alt="Gallery photo 9"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image10.jpg"
+          aria-label="View photo 10">
+
+          <img
+            src="./images/image10.jpg"
+            alt="Gallery photo 10"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image11.jpg"
+          aria-label="View photo 11">
+
+          <img
+            src="./images/image11.jpg"
+            alt="Gallery photo 11"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image12.jpg"
+          aria-label="View photo 12">
+
+          <img
+            src="./images/image12.jpg"
+            alt="Gallery photo 12"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image13.jpg"
+          aria-label="View photo 13">
+
+          <img
+            src="./images/image13.jpg"
+            alt="Gallery photo 13"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image14.jpg"
+          aria-label="View photo 14">
+
+          <img
+            src="./images/image14.jpg"
+            alt="Gallery photo 14"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image15.jpg"
+          aria-label="View photo 15">
+
+          <img
+            src="./images/image15.jpg"
+            alt="Gallery photo 15"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image16.jpg"
+          aria-label="View photo 16">
+
+          <img
+            src="./images/image16.jpg"
+            alt="Gallery photo 16"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image17.jpg"
+          aria-label="View photo 17">
+
+          <img
+            src="./images/image17.jpg"
+            alt="Gallery photo 17"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image18.jpg"
+          aria-label="View photo 18">
+
+          <img
+            src="./images/image18.jpg"
+            alt="Gallery photo 18"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image19.jpeg"
+          aria-label="View photo 19">
+
+          <img
+            src="./images/image19.jpeg"
+            alt="Gallery photo 19"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./images/image20.jpg"
+          aria-label="View photo 20">
+
+          <img
+            src="./images/image20.jpg"
+            alt="Gallery photo 20"
+            loading="lazy">
+
+        </button>
+
+
+        <button
+          class="gallery-item"
+          type="button"
+          data-image="./project.jpg"
+          aria-label="View photo 21">
+
+          <img
+            src="./project.jpg"
+            alt="Gallery photo 21"
+            loading="lazy">
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==========================
+         VIDEO SECTION
+    ========================== -->
+
+    <section
+      class="container gallery-section"
+      aria-labelledby="videosTitle">
+
+      <h2
+        class="section-title"
+        id="videosTitle">
+        🎬 My <span>Videos</span>
+      </h2>
+
+      <div class="video-gallery">
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video1.mp4"
+              type="video/mp4">
+
+            Your browser does not support video.
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video2.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video3.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video4.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video5.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video6.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video7.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+
+        <div class="video-item">
+
+          <video controls preload="metadata">
+
+            <source
+              src="./videos/video8.mp4"
+              type="video/mp4">
+
+          </video>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==========================
+       PHOTO LIGHTBOX
+  ========================== -->
+
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Expanded photo viewer"
+    aria-hidden="true">
+
+    <button
+      class="lightbox-close"
+      id="lightboxClose"
+      type="button"
+      aria-label="Close image viewer">
+      &times;
+    </button>
+
+    <button
+      class="lightbox-prev"
+      id="prevImage"
+      type="button"
+      aria-label="Previous image">
+      &#10094;
+    </button>
+
+    <img
+      src=""
+      id="lightboxImage"
+      alt="Expanded gallery photo">
+
+    <button
+      class="lightbox-next"
+      id="nextImage"
+      type="button"
+      aria-label="Next image">
+      &#10095;
+    </button>
+
+  </div>
+
+
+  <!-- ==========================
+       FOOTER
+  ========================== -->
+
+  <footer class="site-footer">
+
+    <p>
+      © <span id="year"></span>
+      MySite. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <!-- ==========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+
+    /* ==========================
+       MOBILE MENU
+    ========================== */
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navArea =
+      document.getElementById("navArea");
+
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen =
+        navArea.classList.toggle("is-open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen
+          ? "Close navigation"
+          : "Open navigation"
+      );
+
+      menuToggle.textContent =
+        isOpen ? "×" : "☰";
+
+    });
+
+
+    /* ==========================
+       PHOTO LIGHTBOX
+    ========================== */
+
+    const galleryItems =
+      document.querySelectorAll(
+        ".photo-gallery .gallery-item"
+      );
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImage =
+      document.getElementById("lightboxImage");
+
+    const lightboxClose =
+      document.getElementById("lightboxClose");
+
+    const prevImage =
+      document.getElementById("prevImage");
+
+    const nextImage =
+      document.getElementById("nextImage");
+
+
+    let currentImageIndex = 0;
+
+    let lastFocusedElement = null;
+
+
+    /* OPEN IMAGE */
+
+    galleryItems.forEach((item, index) => {
+
+      item.addEventListener("click", () => {
+
+        currentImageIndex = index;
+
+        lastFocusedElement =
+          document.activeElement;
+
+        showImage(currentImageIndex);
+
+        lightbox.classList.add("is-open");
+
+        lightbox.setAttribute(
+          "aria-hidden",
+          "false"
+        );
+
+        document.body.classList.add(
+          "no-scroll"
+        );
+
+        lightboxClose.focus();
+
+      });
+
+    });
+
+
+    /* SHOW IMAGE */
+
+    function showImage(index) {
+
+      const item = galleryItems[index];
+
+      const imagePath = item.dataset.image;
+
+      const imageAlt =
+        item.querySelector("img").alt;
+
+      lightboxImage.src = imagePath;
+
+      lightboxImage.alt = imageAlt;
+
+    }
+
+
+    /* NEXT IMAGE */
+
+    function showNextImage() {
+
+      currentImageIndex =
+        (currentImageIndex + 1)
+        % galleryItems.length;
+
+      showImage(currentImageIndex);
+
+    }
+
+
+    /* PREVIOUS IMAGE */
+
+    function showPreviousImage() {
+
+      currentImageIndex =
+        (currentImageIndex - 1
+        + galleryItems.length)
+        % galleryItems.length;
+
+      showImage(currentImageIndex);
+
+    }
+
+
+    nextImage.addEventListener(
+      "click",
+      showNextImage
+    );
+
+    prevImage.addEventListener(
+      "click",
+      showPreviousImage
+    );
+
+
+    /* CLOSE LIGHTBOX */
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("is-open");
+
+      lightbox.setAttribute(
+        "aria-hidden",
+        "true"
+      );
+
+      lightboxImage.removeAttribute("src");
+
+      document.body.classList.remove(
+        "no-scroll"
+      );
+
+      if (lastFocusedElement) {
+        lastFocusedElement.focus();
+      }
+
+    }
+
+
+    lightboxClose.addEventListener(
+      "click",
+      closeLightbox
+    );
+
+
+    /* CLOSE ON BACKGROUND CLICK */
+
+    lightbox.addEventListener(
+      "click",
+      (event) => {
+
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+
+      }
+    );
+
+
+    /* KEYBOARD CONTROLS */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (!lightbox.classList.contains(
+          "is-open"
+        )) {
+          return;
+        }
+
+        if (event.key === "Escape") {
+          closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+          showNextImage();
+        }
+
+        if (event.key === "ArrowLeft") {
+          showPreviousImage();
+        }
+
+        if (event.key === "Tab") {
+
+          const controls = [
+            lightboxClose,
+            prevImage,
+            nextImage
+          ];
+
+          const currentIndex =
+            controls.indexOf(
+              document.activeElement
+            );
+
+          event.preventDefault();
+
+          const direction =
+            event.shiftKey ? -1 : 1;
+
+          const nextIndex =
+            (currentIndex + direction
+            + controls.length)
+            % controls.length;
+
+          controls[nextIndex].focus();
+
+        }
+
+      }
+    );
+
+
+    /* ==========================
+       VIDEO CONTROL
+    ========================== */
+
+    const allVideos =
+      document.querySelectorAll(
+        ".video-gallery video"
+      );
+
+
+    allVideos.forEach((video) => {
+
+      video.addEventListener("play", () => {
+
+        allVideos.forEach((otherVideo) => {
+
+          if (otherVideo !== video) {
+            otherVideo.pause();
+          }
+
+        });
+
+      });
+
+    });
+
+
+    /* ==========================
+       CURRENT YEAR
+    ========================== */
+
+    document.getElementById(
+      "year"
+    ).textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
