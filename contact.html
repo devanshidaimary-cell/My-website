@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Connect with Krishna Sahoria on social media.">
+
+    <title>My Profile | KS Creative Hub</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* ==========================
+           GLOBAL CSS
+        ========================== */
+
+        :root {
+            --bg: #100b20;
+            --panel: #19112d;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --text: #ffffff;
+            --muted: #c9bddb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            font-family: "Poppins", Arial, sans-serif;
+
+            color: var(--text);
+
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    #51217a 0,
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    #4b174f 0,
+                    transparent 28%
+                ),
+                var(--bg);
+
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #ffd34e;
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+
+        /* ==========================
+           NAVIGATION
+        ========================== */
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(8, 6, 22, 0.95);
+
+            border-bottom: 1px solid #38204f;
+
+            backdrop-filter: blur(14px);
+        }
+
+        .navbar {
+            min-height: 68px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: #ffd34e;
+            font-size: 35px;
+        }
+
+        .nav-area {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #d78aff;
+        }
+
+        .hire-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 0;
+            border-radius: 30px;
+
+            padding: 11px 21px;
+
+            color: white;
+
+            font-weight: 700;
+            font-size: 13px;
+
+            background:
+                linear-gradient(
+                    100deg,
+                    #7b22e8,
+                    #c02dff
+                );
+
+            box-shadow: 0 0 22px #a538ff47;
+
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .hire-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px #a538ff80;
+        }
+
+        .menu-toggle {
+            display: none;
+
+            background: none;
+            border: 0;
+
+            color: white;
+            font-size: 26px;
+
+            cursor: pointer;
+        }
+
+
+        /* ==========================
+           PROFILE SECTION
+        ========================== */
+
+        .profile-section {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+
+            padding: 60px 20px;
+        }
+
+        .page-heading {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #d8a4ff;
+
+            font-size: 0.78rem;
+            font-weight: 700;
+
+            letter-spacing: 0.18em;
+
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin-top: 10px;
+
+            font-size: clamp(
+                2rem,
+                5vw,
+                3.2rem
+            );
+
+            line-height: 1.2;
+        }
+
+        .page-heading h1 span {
+            color: var(--purple);
+        }
+
+        .page-heading p {
+            margin-top: 12px;
+
+            color: var(--muted);
+
+            font-size: 0.95rem;
+        }
+
+
+        /* ==========================
+           PROFILE CARD
+        ========================== */
+
+        .profile-card {
+            width: 100%;
+            max-width: 480px;
+
+            padding: 40px 30px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            background: var(--panel);
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.3);
+
+            transition: 0.3s;
+        }
+
+        .profile-card:hover {
+            box-shadow:
+                0 20px 60px rgba(
+                    168,
+                    85,
+                    247,
+                    0.18
+                );
+        }
+
+
+        /* ==========================
+           PROFILE IMAGE
+        ========================== */
+
+        .image-border {
+            width: 165px;
+            height: 165px;
+
+            margin: 0 auto 25px;
+
+            padding: 5px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a855f7,
+                    #ec4899
+                );
+
+            box-shadow:
+                0 0 30px rgba(
+                    168,
+                    85,
+                    247,
+                    0.3
+                );
+        }
+
+        .profile-img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+        }
+
+
+        /* ==========================
+           PROFILE TEXT
+        ========================== */
+
+        .profile-card h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+
+            line-height: 1.3;
+
+            margin-bottom: 8px;
+        }
+
+        .profile-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+
+            color: #d8a4ff;
+
+            margin-bottom: 20px;
+        }
+
+        .about-text {
+            color: var(--muted);
+
+            font-size: 0.95rem;
+
+            line-height: 1.9;
+
+            margin-bottom: 30px;
+        }
+
+        .social-title {
+            font-size: 1.25rem;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ==========================
+           SOCIAL LINKS
+        ========================== */
+
+        .social-links {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 12px;
+        }
+
+        .social-links a {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            min-height: 50px;
+
+            padding: 12px 15px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(168, 85, 247, 0.12);
+
+            border:
+                1px solid rgba(
+                    168,
+                    85,
+                    247,
+                    0.35
+                );
+
+            color: white;
+
+            font-size: 0.9rem;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .social-links a:hover {
+            background:
+                linear-gradient(
+                    100deg,
+                    #7b22e8,
+                    #c02dff
+                );
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 25px rgba(
+                    168,
+                    85,
+                    247,
+                    0.4
+                );
+        }
+
+
+        /* ==========================
+           FOOTER
+        ========================== */
+
+        .site-footer {
+            padding: 25px 4%;
+
+            color: var(--muted);
+
+            text-align: center;
+
+            border-top:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.1
+                );
+
+            font-size: 0.85rem;
+        }
+
+
+        /* ==========================
+           TABLET RESPONSIVE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                min-height: 66px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .nav-area {
+                position: absolute;
+
+                top: 100%;
+                left: 0;
+                right: 0;
+
+                display: none;
+
+                flex-direction: column;
+                align-items: stretch;
+
+                gap: 16px;
+
+                padding: 20px 4%;
+
+                background: #0c0719;
+
+                border-bottom:
+                    1px solid rgba(
+                        255,
+                        255,
+                        255,
+                        0.12
+                    );
+            }
+
+            .nav-area.is-open {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: stretch;
+
+                gap: 0;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 11px 4px;
+            }
+
+            .hire-btn {
+                align-self: flex-start;
+            }
+
+            .profile-section {
+                padding: 45px 20px;
+            }
+
+        }
+
+
+        /* ==========================
+           MOBILE RESPONSIVE
+        ========================== */
+
+        @media (max-width: 480px) {
+
+            .profile-section {
+                padding: 35px 15px;
+            }
+
+            .page-heading {
+                margin-bottom: 25px;
+            }
+
+            .page-heading h1 {
+                font-size: 2rem;
+            }
+
+            .page-heading p {
+                font-size: 0.85rem;
+            }
+
+            .profile-card {
+                padding: 30px 18px;
+                border-radius: 16px;
+            }
+
+            .image-border {
+                width: 135px;
+                height: 135px;
+
+                margin-bottom: 20px;
+            }
+
+            .profile-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .profile-card h3 {
+                font-size: 0.9rem;
+            }
+
+            .about-text {
+                font-size: 0.88rem;
+                line-height: 1.8;
+            }
+
+            .social-title {
+                font-size: 1.1rem;
+            }
+
+            .social-links {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .social-links a {
+                min-height: 48px;
+                font-size: 0.88rem;
+            }
+
+        }
+
+
+        /* ==========================
+           REDUCED MOTION
+        ========================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ==========================
+         HEADER
+    ========================== -->
+
+    <header class="site-header">
+
+        <div class="container navbar">
+
+            <a class="brand"
+               href="./index.html#home">
+
+                <span>👑</span> KS Creative Hub
+
+            </a>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navArea">
+
+                ☰
+
+            </button>
+
+
+            <!-- NAVIGATION -->
+
+            <div class="nav-area" id="navArea">
+
+                <nav class="nav-links"
+                     aria-label="Main navigation">
+
+                    <a href="./index.html#home">
+                        Home
+                    </a>
+
+                    <a href="./about.html">
+                        About
+                    </a>
+
+                    <a href="./index.html#services">
+                        Services
+                    </a>
+
+                    <a href="./gallery.html">
+                        Gallery
+                    </a>
+
+                    <a href="./contact.html">
+                        Contact
+                    </a>
+
+                </nav>
+
+
+                <a class="hire-btn"
+                   href="tel:+919365167615">
+
+                    Hire Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================
+         PROFILE SECTION
+    ========================== -->
+
+    <main class="profile-section">
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <p class="eyebrow">
+                MY SOCIAL PROFILE
+            </p>
+
+            <h1>
+                Connect <span>With Me</span>
+            </h1>
+
+            <p>
+                Let's connect and stay in touch.
+            </p>
+
+        </div>
+
+
+        <!-- PROFILE CARD -->
+
+        <section class="profile-card"
+                 aria-labelledby="profileName">
+
+
+            <!-- PROFILE IMAGE -->
+
+            <div class="image-border">
+
+                <img
+                    src="./project.jpg"
+                    alt="Krishna Sahoria profile photo"
+                    class="profile-img">
+
+            </div>
+
+
+            <!-- PROFILE DETAILS -->
+
+            <h2 id="profileName">
+                Krishna Sahoria
+            </h2>
+
+            <h3>
+                Creative Girl
+            </h3>
+
+            <p class="about-text">
+
+                Hello! I am Krishna Sahoria.
+                I am learning Web Development
+                and creating modern websites.
+                Welcome to my personal website.
+
+            </p>
+
+
+            <!-- SOCIAL MEDIA -->
+
+            <h3 class="social-title">
+                Connect With Me
+            </h3>
+
+
+            <div class="social-links">
+
+                <a
+                    href="https://www.instagram.com/kavya_s_2266/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    📸 Instagram
+
+                </a>
+
+
+                <a
+                    href="https://www.facebook.com/profile.php?id=61597362942354"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    🌐 Facebook
+
+                </a>
+
+
+                <a
+                    href="https://wa.me/919365167615"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    💬 WhatsApp
+
+                </a>
+
+
+                <a
+                    href="mailto:krishnasahoria@gmail.com">
+
+                    ✉️ Email Me
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <p>
+            © <span id="year"></span>
+            KS Creative Hub. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- ==========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        /* MOBILE MENU */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navArea =
+            document.getElementById("navArea");
+
+
+        function closeMenu() {
+
+            navArea.classList.remove("is-open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
+
+            menuToggle.textContent = "☰";
+
+        }
+
+
+        menuToggle.addEventListener("click", () => {
+
+            const isOpen =
+                navArea.classList.toggle("is-open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation"
+                    : "Open navigation"
+            );
+
+            menuToggle.textContent =
+                isOpen ? "×" : "☰";
+
+        });
+
+
+        /* CLOSE MENU AFTER LINK CLICK */
+
+        navArea.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+
+        /* CLOSE MENU USING ESCAPE */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+
+        /* RESET MENU ON DESKTOP */
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 800) {
+                closeMenu();
+            }
+
+        });
+
+
+        /* CURRENT YEAR */
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
